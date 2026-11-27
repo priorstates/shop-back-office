@@ -30,9 +30,9 @@
       {"gid":"","id":"572d0cb1","text":"Margin = sales − supplier cost, in USD","w":300,"x":320,"y":410}
     ],
     "pos": {
-      "c:components/shop_margin": {"x":210,"y":520},
-      "c:components/shop_model": {"x":0,"y":520},
-      "c:components/test_mailer": {"x":420,"y":520},
+      "c:shop-back-office/shop_margin": {"x":210,"y":520},
+      "c:shop-back-office/shop_model": {"x":0,"y":520},
+      "c:shop-back-office/test_mailer": {"x":420,"y":520},
       "customer-messages": {"x":400,"y":44},
       "customers": {"x":550,"y":44},
       "daily-sales-report": {"x":215,"y":274},

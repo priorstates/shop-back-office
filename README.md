@@ -26,8 +26,10 @@ inbox on test addresses (`.test`, `example.com`). Swap the simulator for your re
 | Research | 🔬 Shop Research | in Studio | A notebook on the recorded orders: what sells together, which hours and days sell most, what a reorder level should be. |
 
 The services use only the Python standard library. Three shared components (`shop_model`, `shop_margin`,
-`test_mailer`) sit under the apps that use them, with their tests. `test_mailer` refuses any address outside the test
-domains, so "never mail a real person" holds in code.
+`test_mailer`) are in the `components/` library, with their tests; each app keeps a pinned copy of the ones it uses.
+`test_mailer` refuses any address outside the test domains, so "never mail a real person" holds in code. Studio adds the
+`components/` library by itself when it opens the space (from the release after 0.5.84); with 0.5.84, add it once on
+the **Components** page → **Add a folder…** → the space's `components` folder, so the drawing's component cards find it.
 
 ## Open it in Studio
 

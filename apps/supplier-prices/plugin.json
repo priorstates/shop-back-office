@@ -15,7 +15,7 @@
   "wide": true,
   "uses": [
     {
-      "lib": "components",
+      "lib": "shop-back-office",
       "component": "shop_margin",
       "version": "0.1.0"
     }
