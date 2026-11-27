@@ -1,2 +1,3 @@
-# Studio: each person's own app data stays on their computer
-apps/*/data/
+__pycache__/
+*.pyc
+data/
