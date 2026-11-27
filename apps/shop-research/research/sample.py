@@ -6,7 +6,7 @@ cheapest supplier's lead time, sometimes a day or two late), as Stock Keeper wou
 """
 import random
 from datetime import datetime, time, timedelta
-from zoneinfo import ZoneInfo
+from localtz import zone as ZoneInfo  # ZoneInfo, or US rules where Python has no tz data (Windows)
 
 from _components.shop_model import CATALOG, sample_day, sample_prices, lines
 from _components.shop_margin import cheapest, reorder_level, suggested_qty

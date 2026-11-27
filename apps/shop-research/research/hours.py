@@ -1,6 +1,6 @@
 """Study 2: sales by hour and weekday, in the shop's own time (New York)."""
 from datetime import datetime
-from zoneinfo import ZoneInfo
+from localtz import zone as ZoneInfo  # ZoneInfo, or US rules where Python has no tz data (Windows)
 
 from _components.shop_model import order_sales, ts
 

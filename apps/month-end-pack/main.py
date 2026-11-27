@@ -7,10 +7,7 @@ Sample data only.
 import random
 from datetime import datetime, timezone, timedelta
 
-try:
-    from zoneinfo import ZoneInfo
-except ImportError:  # pragma: no cover
-    ZoneInfo = None
+from localtz import zone  # ZoneInfo, or US rules where Python has no tz data (Windows)
 
 from _components.shop_margin import cost_on
 from _components.shop_model import BY_SKU, lines, ts, returned_qty, sample_day, sample_prices
@@ -20,10 +17,7 @@ TZ = 'America/New_York'
 
 
 def _zone(tz):
-    try:
-        return ZoneInfo(tz or TZ)
-    except Exception:
-        return timezone.utc
+    return zone(tz or TZ)
 
 
 def _r(x):

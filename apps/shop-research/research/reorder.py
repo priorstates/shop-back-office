@@ -7,7 +7,7 @@ This only reports. Changing the rule is the owner's decision.
 import math
 from datetime import datetime, timedelta
 from statistics import NormalDist, mean, pstdev
-from zoneinfo import ZoneInfo
+from localtz import zone as ZoneInfo  # ZoneInfo, or US rules where Python has no tz data (Windows)
 
 from _components.shop_model import BY_SKU, CATALOG, lines, ts
 from _components.shop_margin import cheapest, latest_prices, reorder_level

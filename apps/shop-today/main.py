@@ -1,7 +1,7 @@
 """Shop Today: today's numbers from the shop-simulator streams. Sample data only."""
 import time
 from datetime import datetime, timedelta
-from zoneinfo import ZoneInfo
+from localtz import zone as ZoneInfo  # ZoneInfo, or US rules where Python has no tz data (Windows)
 
 from _components.shop_model import BY_SKU, lines, order_sales, returned_qty, ts, sample_day, sample_prices
 from _components.shop_margin import cost_on, cheapest
