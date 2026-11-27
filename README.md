@@ -3,6 +3,9 @@
 The back office of a small online shop, built in [PriorStates Studio](https://priorstates.com/hub.html) by asking for
 it. Open it in your own Studio, point it at your own server, and change it by asking.
 
+Your AI builds it; Studio runs it. It was built with Claude Code, and any AI Studio works with does the same: Codex,
+Gemini CLI, Qwen Code, Antigravity, your own key with any service, or an open model on your own machine.
+
 **Harbor & Pine** is a made-up home-goods shop (mugs, candles, linen, plants; about 30 products). **Everything is sample
 data:** a simulator plays the web shop, all customers are made up, nothing takes money, and mail goes only to a test
 inbox on test addresses (`.test`, `example.com`). Swap the simulator for your real shop's orders by asking.
