@@ -1,0 +1,11 @@
+Subject: Thank you, here is {pct}% off your next order
+
+Hi {name},
+
+We hope you are enjoying {items} from order {order_id}.
+
+As a thank-you, here is {pct}% off your next order. Use this code at checkout:
+
+    {code}
+
+Harbor & Pine

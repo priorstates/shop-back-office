@@ -1,0 +1,14 @@
+{
+  "name": "Order Board",
+  "icon": "📦",
+  "description": "Every shop order from new to packed, shipped or returned, with packing slips.",
+  "entry": "index.html",
+  "version": 2,
+  "kit": 1,
+  "role": "viewer",
+  "wide": true,
+  "runs": ["computer"],
+  "permissions": ["read-apps"],
+  "reads": ["shop-simulator"],
+  "skill": "Viewer only: never changes orders. Reads the Shop Simulator's streams (app 'shop-simulator'): orders {order_id, customer_id, customer_name, email, items [{sku, qty, unit_price}], bundle, subtotal, discount_code, discount, shipping, total}, order_events {order_id, status new|packed|shipped|delivered|returned}, returns {order_id, items [{sku, qty}], refund, reason}, catalog {sku, name, ...} for item names. Columns: New, Packed, Shipped (delivered shown with a tick), Returned. Hash routes: #/ board, #/order/<id> detail, #/slip/<id> packing slip (no prices, prints). When the orders stream is empty it shows clearly marked example orders. kv: 'range' = 'today' | '7d' (the board filter). Settings in js/data.js DEFAULTS: packAlertHours (2), days (7). kit.glance: '<n> to pack', attention when a New order waited longer than packAlertHours."
+}

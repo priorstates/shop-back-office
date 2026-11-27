@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reorder List</title>
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div id="app">
+  <header>
+    <h1>📦 <span data-t="title">Reorder List</span></h1>
+    <nav role="tablist">
+      <button id="tab-order" role="tab"><span data-t="toOrder">To order</span> <i id="count-order"></i></button>
+      <button id="tab-pos" role="tab"><span data-t="pos">Purchase orders</span> <i id="count-pos"></i></button>
+    </nav>
+    <div class="tools">
+      <label class="chk"><input type="checkbox" id="group"> <span data-t="group">Group by supplier</span></label>
+      <label class="cover"><span data-t="cover">Order enough for</span> <input type="number" id="cover" min="1" max="90"> <span data-t="days">days of sales</span></label>
+      <button id="refresh" data-t="refresh">Refresh</button>
+    </div>
+  </header>
+  <p id="banner" class="banner" hidden></p>
+  <main>
+    <section id="order-view"><div id="order" class="card"></div></section>
+    <section id="pos-view" hidden><div id="pos"></div></section>
+  </main>
+  <footer id="status"></footer>
+</div>
+<div id="print"></div>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,59 @@
+{
+  "studio_deploy": 1,
+  "deployments": [
+    {
+      "machine": "server",
+      "dir": "~/stock-keeper",
+      "from": "remote",
+      "log": "logs/keeper.log",
+      "note": "Stock ledger from the Shop Simulator's streams on shop1. Sample data only.",
+      "services": [
+        {
+          "name": "keeper",
+          "run": "python3 keeper.py"
+        }
+      ],
+      "settings": [
+        {
+          "key": "reorder_days",
+          "label": "Reserve beyond the lead time (days of sales)",
+          "type": "number",
+          "default": 7,
+          "help": "An item is reordered when on hand plus on order drops below its sales over the supplier's lead time plus this many days (owner rule: 7).",
+          "min": 0
+        },
+        {
+          "key": "cover_days",
+          "label": "Reorder covers after arrival (days of sales)",
+          "type": "number",
+          "default": 14,
+          "help": "A reorder is big enough that, once it arrives, the shelf holds the reserve plus this many days of sales.",
+          "min": 1
+        },
+        {
+          "key": "min_level",
+          "label": "Lowest reorder level (units)",
+          "type": "number",
+          "default": 3,
+          "min": 0
+        },
+        {
+          "key": "lead_days",
+          "label": "Supplier lead time when unknown (days)",
+          "type": "number",
+          "default": 5,
+          "help": "Used only when the Simulator has no supplier price for an item; otherwise the cheapest supplier's lead time.",
+          "min": 0
+        },
+        {
+          "key": "opening_stock",
+          "label": "Opening stock per item (units)",
+          "type": "number",
+          "default": 40,
+          "help": "Used when the catalog does not give an item's opening stock (the Simulator's catalog does). Only for items seen for the first time.",
+          "min": 0
+        }
+      ]
+    }
+  ]
+}

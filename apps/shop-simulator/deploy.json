@@ -1,0 +1,58 @@
+{
+  "studio_deploy": 1,
+  "deployments": [
+    {
+      "machine": "server",
+      "dir": "~/shop-simulator",
+      "from": "remote",
+      "log": "logs/simulator.log",
+      "note": "Harbor \u0026 Pine sample shop: orders, warehouse, returns, suppliers. Sample data only. Streams keep 400 days.",
+      "services": [
+        {
+          "name": "simulator",
+          "run": "python3 simulator.py"
+        }
+      ],
+      "settings": [
+        {
+          "key": "orders_per_day",
+          "label": "Orders per day (average)",
+          "type": "number",
+          "default": 120,
+          "min": 0,
+          "max": 5000
+        },
+        {
+          "key": "return_rate",
+          "label": "Return rate (share of delivered orders)",
+          "type": "number",
+          "default": 0.03,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "key": "repeat_share",
+          "label": "Repeat customers (share of orders)",
+          "type": "number",
+          "default": 0.35,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "key": "speed",
+          "label": "Speed (1 = real time; higher for demos)",
+          "type": "number",
+          "default": 1,
+          "min": 0,
+          "max": 10000
+        },
+        {
+          "key": "paused",
+          "label": "Paused",
+          "type": "bool",
+          "default": false
+        }
+      ]
+    }
+  ]
+}

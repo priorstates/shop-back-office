@@ -1,0 +1,33 @@
+{
+  "steps": [
+    {
+      "do": "wait",
+      "value": "2"
+    },
+    {
+      "do": "click",
+      "on": "Grid"
+    },
+    {
+      "do": "expect",
+      "text": "▲"
+    },
+    {
+      "do": "expect",
+      "text": "▼"
+    },
+    {
+      "do": "type",
+      "on": "Find an item",
+      "value": "candle"
+    },
+    {
+      "do": "expect",
+      "text": "Cedar \u0026 salt candle"
+    },
+    {
+      "do": "expect_not",
+      "text": "Herb kit"
+    }
+  ]
+}

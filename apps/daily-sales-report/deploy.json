@@ -1,0 +1,74 @@
+{
+  "studio_deploy": 1,
+  "deployments": [
+    {
+      "machine": "server",
+      "dir": "~/daily-sales-report",
+      "from": "remote",
+      "note": "Evening sales report email for Harbor \u0026 Pine (sample data, test inbox only).",
+      "services": [
+        {
+          "name": "reporter",
+          "run": "python3 reporter.py"
+        }
+      ],
+      "settings": [
+        {
+          "key": "send_at",
+          "label": "Send the report at",
+          "type": "text",
+          "default": "20:00",
+          "help": "HH:MM, in the time zone below"
+        },
+        {
+          "key": "timezone",
+          "label": "Shop time zone",
+          "type": "text",
+          "default": "America/New_York"
+        },
+        {
+          "key": "owner_email",
+          "label": "Send to",
+          "type": "text",
+          "default": "owner@harborandpine.test",
+          "help": "A test address only (e.g. @harborandpine.test, @example.test); others are refused"
+        },
+        {
+          "key": "sender",
+          "label": "From",
+          "type": "text",
+          "default": "reports@harborandpine.test"
+        },
+        {
+          "key": "mail_host",
+          "label": "Mail server",
+          "type": "text",
+          "default": "localhost"
+        },
+        {
+          "key": "mail_port",
+          "label": "Mail port",
+          "type": "number",
+          "default": 1025,
+          "min": 1,
+          "max": 65535
+        },
+        {
+          "key": "top_n",
+          "label": "Top products shown",
+          "type": "number",
+          "default": 5,
+          "min": 1,
+          "max": 20
+        },
+        {
+          "key": "test_request",
+          "label": "Test request (set by the page's button)",
+          "type": "text",
+          "default": "",
+          "help": "Change it to send one test report now"
+        }
+      ]
+    }
+  ]
+}

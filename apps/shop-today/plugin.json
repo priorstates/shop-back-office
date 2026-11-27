@@ -1,0 +1,17 @@
+{
+  "name": "Shop Today",
+  "icon": "📈",
+  "description": "Today's sales, orders, average order and margin so far, against last week, with top products and orders by hour.",
+  "entry": "index.html",
+  "version": 1,
+  "kit": 1,
+  "permissions": ["python"],
+  "runs": ["computer"],
+  "role": "viewer",
+  "wide": true,
+  "skill": "Viewer of the Harbor & Pine shop (sample data only, USD). Reads shop-simulator streams orders, returns, supplier_prices and catalog (last 15 days) with forge.stream.read, and follows them with forge.stream.subscribe; it never starts or stops services. The page sends the rows to main.py dashboard() (components shop_model for order lines/sales and shop_margin cost_on for the cheapest supplier price at the time of sale), which returns today so far, the same time last week, 14 day series, today's and yesterday's orders per hour and the top 5 products. Sales = order totals (with shipping when include_shipping) minus refunds, on the day of the refund; cost of goods = cheapest supplier unit_cost in effect at sale time; returned goods take their cost back off; margin = sales - cost of goods. Days are local days in settings tz. When no orders arrive, main.py preview() shows made-up numbers under a clear banner. kv 'settings': {tz, days, include_shipping, top}. Card line: kit.glance('$1,240 today, 31 orders').",
+  "uses": [
+    {"lib": "components", "component": "shop_model", "version": "0.1.0"},
+    {"lib": "components", "component": "shop_margin", "version": "0.1.0"}
+  ]
+}

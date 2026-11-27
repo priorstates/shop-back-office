@@ -1,0 +1,13 @@
+{
+  "name": "Customers",
+  "icon": "👥",
+  "description": "Every sample customer of the shop: orders, spent net of returns, new or repeat, and the 10% codes sent and used. Sample data only.",
+  "entry": "index.html",
+  "version": 1,
+  "kit": 1,
+  "permissions": ["python"],
+  "role": "viewer",
+  "runs": ["computer"],
+  "wide": true,
+  "skill": "A viewer: it only reads streams; it sends nothing and starts or stops no service. Sample data only, made-up people on @example.test. It reads shop-simulator's streams 'orders' (order_id, customer_id, customer_name, email, items [{sku, qty, unit_price}], subtotal, discount_code, discount, shipping, total) and 'returns' (order_id, items, refund, reason), and customer-messages' stream 'messages' (order_id, to, template, subject, ok, error) for the last DEFAULTS.days days (js/data.js). A customer = customer_id, else the email. main.py rollup (uses the component shop_model: order_sales, ts, BY_SKU) gives per customer: orders, gross (sum of order totals), refunds (sum of returns' refund), net = gross - refunds, first, last (unix s), used (orders with a discount_code), sent (messages whose template or subject says thank / 10%). Repeat = 2 or more orders. Summary: in a calendar month (this computer's time) new = first order in that month, repeat = ordered before; repeat share = repeat / customers who ordered that month. When the orders stream is empty it shows a made-up preview from main.py sample (shop_model.sample_day with stable names) with a clear note; ?try=sample forces it, ?try=empty shows no data. kv 'view': {sort, dir, kind: all|new|repeat}. Card line: kit.glance '<n> customers, <p>% repeat' (all customers; none while showing the preview)."
+}

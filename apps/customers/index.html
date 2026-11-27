@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Customers</title>
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div class="cu-page">
+  <header class="cu-top">
+    <h1 data-t="title"></h1>
+    <span class="cu-tag" id="sampleTag" data-t="sampleTag" hidden></span>
+    <nav class="cu-tabs" role="tablist">
+      <button type="button" role="tab" id="tabList" data-t="tabList"></button>
+      <button type="button" role="tab" id="tabSummary" data-t="tabSummary"></button>
+    </nav>
+  </header>
+  <p class="cu-note" id="note"></p>
+
+  <section id="vList" hidden>
+    <div class="cu-tools">
+      <input type="search" id="q" data-tp="search" autocomplete="off">
+      <div class="cu-seg" id="kind" role="group">
+        <button type="button" data-v="all" data-t="all"></button>
+        <button type="button" data-v="new" data-t="new"></button>
+        <button type="button" data-v="repeat" data-t="repeat"></button>
+      </div>
+      <span class="cu-count" id="count"></span>
+    </div>
+    <div class="cu-table-wrap">
+      <table class="cu-table" id="list">
+        <thead><tr>
+          <th data-k="name"><span data-t="name"></span></th>
+          <th data-k="email" class="cu-email"><span data-t="email"></span></th>
+          <th data-k="orders" class="num"><span data-t="orders"></span></th>
+          <th data-k="net" class="num"><span data-t="net"></span></th>
+          <th data-k="last"><span data-t="last"></span></th>
+          <th data-k="repeat"><span data-t="type"></span></th>
+        </tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="cu-empty" id="empty" hidden></p>
+    <button type="button" class="cu-btn" id="more" data-t="more" hidden></button>
+  </section>
+
+  <section id="vCustomer" hidden></section>
+  <section id="vSummary" hidden></section>
+</div>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+{
+  "name": "Supplier Prices",
+  "icon": "🏷️",
+  "description": "Each item's unit cost from every supplier, the cheapest highlighted, with price histories and recent changes. USD, sample data.",
+  "entry": "index.html",
+  "version": 1,
+  "kit": 1,
+  "permissions": [
+    "python"
+  ],
+  "runs": [
+    "computer"
+  ],
+  "role": "viewer",
+  "wide": true,
+  "uses": [
+    {
+      "lib": "components",
+      "component": "shop_margin",
+      "version": "0.1.0"
+    }
+  ],
+  "skill": "A viewer: reads shop-simulator's streams 'supplier_prices' (supplier, sku, unit_cost, lead_days, t) and 'catalog' (sku, name, category, price, active; newest row per sku wins), last DEFAULTS.historyDays days. main.py view() works out the grid (newest price per supplier and item via shop_margin.latest_prices, cheapest via shop_margin.cheapest: ties to shorter lead time then name), the 7-day flag per cell (now vs the price at the window start, % change), each supplier's price line per item (points where it changed) and the change list (newest first). Cost of goods everywhere = shop_margin's cheapest supplier price, so it agrees with Reorder List and the money apps. Margin column = catalog price vs cheapest cost. When the streams have no rows, main.py sample() makes made-up rows in the same shapes and the page says so (?try=sample forces it). Screens: Grid, History (one item, line per supplier), Changes. Saved: kv 'tab' (grid|history|changes) and 'item' (sku shown in History). Settings in DEFAULTS in js/data.js (app ids, stream names, flag window days 7, history days). Card line: kit.glance('N price changes this week')."
+}

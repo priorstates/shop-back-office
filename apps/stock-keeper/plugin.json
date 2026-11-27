@@ -1,0 +1,27 @@
+{
+  "name": "Stock Keeper",
+  "icon": "📦",
+  "description": "Keeps the shop's stock ledger on shop1 from orders, returns and deliveries, and raises reorder alerts. Sample data only.",
+  "entry": "index.html",
+  "version": 3,
+  "kit": 1,
+  "permissions": [],
+  "role": "service",
+  "runs": [
+    "computer"
+  ],
+  "wide": true,
+  "uses": [
+    {
+      "lib": "components",
+      "component": "shop_margin",
+      "version": "0.1.0"
+    },
+    {
+      "lib": "components",
+      "component": "shop_model",
+      "version": "0.1.0"
+    }
+  ],
+  "skill": "A service (remote/, deployed to shop1 at ~/stock-keeper, service \"keeper\" = python3 keeper.py) plus a viewer page. The service reads the Shop Simulator's streams on shop1 (~/shop-simulator/streams/: catalog, supplier_prices, orders, returns, deliveries) and keeps a sqlite ledger in ~/stock-keeper/data/keeper.db (tables items, ledger UNIQUE(reason, ref, sku), cursors, prices, alerts). Reasons: opening (catalog opening_stock, else the opening_stock setting; shop_model's catalog before the Simulator writes one), order (ref order_id), return (ref order_id@t), delivery (ref po_id; closes the item's alert). Rule (components shop_margin + shop_model): sold_7d = units ordered in the last 7 days; lead = cheapest supplier's lead_days (else lead_days setting); reorder_level = max(min_level, sold_7d/7 x (lead + reorder_days)); on_order = qty of the item's open alert; below = on_hand + on_order < level; an alert stays open until a delivery of the item or lead + 3 days; suggested_qty = sold_7d/7 x (lead + reorder_days + cover_days) - (on_hand + on_order), at least min_level (owner rule 2026-11-27). Streams written: stock (every 60 s, one row per item: sku, name, category, active, on_hand, on_order, reorder_level, sold_7d, lead_days, supplier, below), reorder_alerts (sku, name, on_hand, reorder_level, suggested_qty, sold_7d, lead_days, supplier), ledger (sku, change, reason, ref). Heartbeat status/keeper.json. Settings (deployment settings, remote/conf.py DEFAULTS and js/app.js DEFAULTS, keep them the same): reorder_days 7, cover_days 14, min_level 3, lead_days 5, opening_stock 40. The page keeps no kv; it reads the three streams and shows forge.services.panel. remote/README.md lists it all; remote/test_keeper.py tests it."
+}

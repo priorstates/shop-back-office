@@ -1,0 +1,11 @@
+Subject: Your Harbor & Pine order {order_id} is on its way
+
+Hi {name},
+
+Good news: your order {order_id} has shipped.
+
+In the box: {items}
+
+Thank you for shopping with Harbor & Pine.
+
+Harbor & Pine

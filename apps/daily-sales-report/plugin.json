@@ -1,0 +1,17 @@
+{
+  "name": "Daily Sales Report",
+  "icon": "📈",
+  "description": "Emails the shop's day of sales, margin, returns, top products and low stock every evening, to the test inbox. Sample data only.",
+  "entry": "index.html",
+  "version": 2,
+  "kit": 1,
+  "permissions": [],
+  "role": "service",
+  "runs": ["computer"],
+  "skill": "A service (remote/, deployed to shop1 at ~/daily-sales-report, service \"reporter\": python3 reporter.py) plus a page. Sample data only; mail goes only to the test inbox (localhost:1025, no login) through the component test_mailer, which refuses any address outside the test domains. The service READS (never writes) Shop Simulator's streams in ~/shop-simulator/streams (orders, returns, supplier_prices) and Stock Keeper's ~/stock-keeper/streams/stock; streams are <name>/<YYYYMMDD>.jsonl in UTC days. Report (remote/report.py): the shop's calendar day in settings.timezone; sales = order totals (shipping included, shop_model.order_sales); margin = goods after discounts minus cost of goods, only on lines that have a supplier price (cost = shop_margin.cost_on, the cheapest supplier price known at the report's end); returns = count and refunds of return rows in the window; top products by revenue; items below the reorder level = newest stock row per sku with below true or on_hand < reorder_level, with shop_margin.suggested_qty; comparison = the same weekday last week over the same clock window. Schedule: once a day at send_at (catch-up up to 4 h late, never later), state in ~/daily-sales-report/state/state.json (last_daily, seen_test, pending sends with retries every 5 min for 3 h, last). Test: the page sets settings.test_request to a new id; the service sends one report for today so far marked TEST (subject [TEST]) with stream id test-<id>. Stream \"reports\" (one row per send attempt, kept 90 days): id (daily-<day> | test-<request>), date, kind daily|test, sent_to, sales, orders, margin, returns, low, warnings, ok, error, tries. Heartbeat status/reporter.json, note = next send time. Settings (defaults in remote/conf.py DEFAULTS and js/app.js DEFAULTS, keep both the same): send_at, timezone, owner_email, sender, mail_host, mail_port, top_n, test_request. The page keeps no kv data; card line via kit.glance (attention when the last daily send failed).",
+  "uses": [
+    {"lib": "components", "component": "test_mailer", "version": "0.1.0"},
+    {"lib": "components", "component": "shop_margin", "version": "0.1.0"},
+    {"lib": "components", "component": "shop_model", "version": "0.1.0"}
+  ]
+}

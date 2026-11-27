@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shop Research</title>
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div class="sr-page">
+  <header class="sr-top">
+    <h1 data-t="title"></h1>
+    <span class="sr-tag" id="sampleTag" data-t="sampleTag" hidden></span>
+    <div class="sr-tools">
+      <span class="sr-ran" id="ran"></span>
+      <details class="sr-set" id="setbox">
+        <summary class="sr-btn" data-t="settings"></summary>
+        <form id="form" class="sr-form">
+          <div id="fields"></div>
+          <button type="submit" class="sr-btn sr-primary" data-t="save"></button>
+        </form>
+      </details>
+      <button type="button" id="run" class="sr-btn sr-primary" data-t="run"></button>
+    </div>
+  </header>
+  <p id="source" class="sr-source"></p>
+  <p id="err" class="sr-err" hidden></p>
+
+  <section class="sr-study" id="study1">
+    <h2 data-t="s1"></h2>
+    <div class="sr-finding" id="f1"></div>
+    <div class="sr-chart" id="c1"></div>
+  </section>
+
+  <section class="sr-study" id="study2">
+    <h2 data-t="s2"></h2>
+    <div class="sr-finding" id="f2"></div>
+    <div class="sr-chart" id="c2"></div>
+  </section>
+
+  <section class="sr-study" id="study3">
+    <h2 data-t="s3"></h2>
+    <div class="sr-finding" id="f3"></div>
+    <div class="sr-chart" id="c3"></div>
+  </section>
+
+  <p class="sr-foot" data-t="foot"></p>
+</div>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shop Today</title>
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<header>
+  <div>
+    <h1>📈 <span data-t="title"></span></h1>
+    <p class="muted" data-t="sub"></p>
+  </div>
+  <p class="muted" id="updated" data-t="loading"></p>
+</header>
+<main>
+  <div id="preview" class="banner" data-t="preview" hidden></div>
+  <div id="err" class="banner bad" hidden></div>
+  <section class="tiles">
+    <article class="tile" id="tSales"><h2 data-t="sales"></h2><div class="big">–</div><div class="sub"></div><div class="cmp"></div><div class="sp"></div></article>
+    <article class="tile" id="tOrders"><h2 data-t="orders"></h2><div class="big">–</div><div class="sub"></div><div class="cmp"></div><div class="sp"></div></article>
+    <article class="tile" id="tAvg"><h2 data-t="avg"></h2><div class="big">–</div><div class="sub"></div><div class="cmp"></div><div class="sp"></div></article>
+    <article class="tile" id="tMargin"><h2 data-t="margin"></h2><div class="big">–</div><div class="sub"></div><div class="cmp"></div><div class="sp"></div></article>
+  </section>
+  <section class="row">
+    <article class="card" id="topCard"><h2 data-t="top"></h2><ol id="top"></ol></article>
+    <article class="card" id="hoursCard">
+      <div class="head"><h2 data-t="hours"></h2>
+        <span class="legend"><i class="lb"></i><span data-t="today"></span><i class="ll"></i><span data-t="yesterday"></span></span></div>
+      <div id="hours"></div>
+    </article>
+  </section>
+  <p id="miss" class="muted" hidden></p>
+</main>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

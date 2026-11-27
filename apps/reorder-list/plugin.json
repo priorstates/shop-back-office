@@ -1,0 +1,13 @@
+{
+  "name": "Reorder List",
+  "icon": "📦",
+  "description": "Items below their reorder level, with the cheapest supplier, and a purchase order CSV per supplier. Sample data only.",
+  "entry": "index.html",
+  "version": 1,
+  "kit": 1,
+  "permissions": ["python"],
+  "role": "viewer",
+  "runs": ["computer"],
+  "wide": true,
+  "skill": "Viewer. Reads streams stock-keeper/stock (sku, on_hand, reorder_level, sold_7d, below), stock-keeper/reorder_alerts (sku, on_hand, reorder_level, suggested_qty), shop-simulator/supplier_prices (supplier, sku, unit_cost, lead_days) and shop-simulator/catalog (sku, name, category, price, active). When stock and alerts are both empty it shows main.py sample() data with a banner. main.py plan() picks items below level and the cheapest supplier via _components/shop_margin; suggested qty = cover_days of sales minus on hand. Sends nothing to suppliers: the CSV is the hand-off. kv 'settings': {coverDays: 14, group: true}. kv 'qty': {sku: number} the person's edited quantities (cleared for a sku once its PO is exported). kv 'po_seq': number, last PO sequence. kv 'pos': [{id: 'PO-YYYYMMDD-NNN', supplier, date: 'YYYY-MM-DD', lines: [{sku, name, qty, unit_cost, cost}], total}] exported POs, newest first. Money USD. Card: kit.glance 'Reorder N items' (attention when any on hand is 0); kit.flow({from:'stock-keeper', n, what:'items'}) on each export."
+}

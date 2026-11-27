@@ -1,0 +1,21 @@
+{
+  "description": "Mails customers when an order ships, and a thank-you with a discount code after delivery (test inbox only).",
+  "entry": "index.html",
+  "icon": "✉️",
+  "name": "Customer Messages",
+  "permissions": [],
+  "role": "service",
+  "runs": [
+    "computer"
+  ],
+  "skill": "Service app. Code in remote/ runs on shop1 (~/customer-messages) as service `mailer` (python3 mailer.py), heartbeat status/mailer.json. It reads Shop Simulator's streams in ~/shop-simulator/streams/: orders (order_id, customer_name, email, items [{sku,qty}], at), catalog (sku, name) and order_events (order_id, status new|packed|shipped|delivered|returned, at = simulated time). No flood: a message due over a day ago is skipped; a start after a stop of over 10 min (or the first) skips what is owed for orders older than a day. On shipped it sends remote/templates/shipped.txt; thank_you_after_days after delivered it sends remote/templates/thank_you.txt with a code HP\u003cdiscount_pct\u003e-XXXX. State in data/mailer.db on the server: cursor(file = stream/day file, pos), orders(order_id,name,email,items,shipped_t,delivered_t,placed_t), products(sku,name), meta(clock,last_pass), sent(order_id,template,t,ok,error) so each order gets each message once (skips recorded with ok 0), codes(code,order_id,pct,t). The page hides old stream rows with error 'the order has no email address' (a fixed bug). Mail through the test_mailer component (localhost:1025, no login; refuses non-test domains). Stream `messages` (30 days): order_id, to, template, subject, code, ok, error. Settings (config.json): thank_you_after_days 2, discount_pct 10, sending_on true. The page keeps no kv: it shows the services panel, the messages stream and a preview of each template.",
+  "uses": [
+    {
+      "lib": "components",
+      "component": "test_mailer",
+      "version": "0.1.0"
+    }
+  ],
+  "version": 3,
+  "wide": true
+}

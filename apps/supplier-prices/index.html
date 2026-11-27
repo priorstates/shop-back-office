@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Supplier Prices</title>
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div class="sp-page">
+  <header class="sp-top">
+    <h1 data-t="title"></h1>
+    <span class="sp-usd" data-t="usd"></span>
+    <nav class="sp-tabs" role="tablist">
+      <button role="tab" data-tab="grid" data-t="tGrid"></button>
+      <button role="tab" data-tab="history" data-t="tHistory"></button>
+      <button role="tab" data-tab="changes" data-t="tChanges"></button>
+    </nav>
+  </header>
+  <p id="sample" class="sp-note" data-t="sample" hidden></p>
+  <p id="status" class="sp-status" data-t="loading"></p>
+
+  <section id="grid" class="sp-screen" hidden>
+    <div class="sp-bar">
+      <input id="q" type="search" data-tp="search">
+      <span id="legend" class="sp-muted"></span>
+    </div>
+    <div class="sp-scroll"><table class="sp-table" id="gridTable"></table></div>
+  </section>
+
+  <section id="history" class="sp-screen" hidden>
+    <div class="sp-bar">
+      <label><span data-t="pick"></span> <select id="item"></select></label>
+    </div>
+    <div id="histNow" class="sp-now"></div>
+    <div class="sp-card"><svg id="chart" class="sp-chart" role="img"></svg><div id="keys" class="sp-keys"></div></div>
+  </section>
+
+  <section id="changes" class="sp-screen" hidden>
+    <div class="sp-bar">
+      <label class="sp-check"><input id="weekOnly" type="checkbox"> <span data-t="weekOnly"></span></label>
+      <span id="chCount" class="sp-muted"></span>
+    </div>
+    <div class="sp-scroll"><table class="sp-table" id="chTable"></table></div>
+  </section>
+
+  <p class="sp-foot"><span data-t="foot"></span> <span id="updated"></span></p>
+</div>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

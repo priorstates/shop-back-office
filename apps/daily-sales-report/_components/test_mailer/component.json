@@ -1,0 +1,13 @@
+{
+  "name": "test_mailer",
+  "version": "0.1.0",
+  "about": "Sends mail to the test inbox only: SMTP localhost:1025 with no login, an HTML part with a plain-text part, simple templates. It refuses any recipient outside the test domains (.test, .example, .invalid, .localhost, example.com/net/org), so \"never mail a real person\" holds in code.",
+  "offers": [
+    "HOST = 'localhost', PORT = 1025",
+    "is_test_address(addr) -\u003e True only for an address on a test domain",
+    "class Refused(ValueError): raised for a recipient outside the test domains",
+    "render(template, values, html=False) -\u003e the template with {name} filled; html=True escapes the values",
+    "build(to, subject, text, html=None, sender='shop@harborandpine.test') -\u003e EmailMessage (multipart/alternative when html)",
+    "send(to, subject, text, html=None, sender=..., host=HOST, port=PORT, timeout=10) -\u003e {ok, to: [...], message_id}; to: one address or a list; raises Refused before connecting"
+  ]
+}

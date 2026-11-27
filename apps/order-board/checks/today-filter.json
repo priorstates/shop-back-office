@@ -1,0 +1,24 @@
+{
+  "steps": [
+    {
+      "do": "click",
+      "on": "Today"
+    },
+    {
+      "do": "expect_not",
+      "text": "HP-10422"
+    },
+    {
+      "do": "expect",
+      "text": "HP-10440"
+    },
+    {
+      "do": "click",
+      "on": "7 days"
+    },
+    {
+      "do": "expect",
+      "text": "HP-10422"
+    }
+  ]
+}

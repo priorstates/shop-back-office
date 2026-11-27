@@ -1,0 +1,28 @@
+{
+  "steps": [
+    {
+      "do": "wait",
+      "value": "2"
+    },
+    {
+      "do": "expect",
+      "text": "Sales"
+    },
+    {
+      "do": "expect",
+      "text": "vs same time last week"
+    },
+    {
+      "do": "expect",
+      "text": "Top products today"
+    },
+    {
+      "do": "expect",
+      "text": "Orders by hour"
+    },
+    {
+      "do": "expect_not",
+      "text": "Could not work out"
+    }
+  ]
+}

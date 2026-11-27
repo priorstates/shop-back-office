@@ -1,0 +1,54 @@
+:root { --bg: #f6f7f9; --card: #fff; --ink: #1c2430; --muted: #65707f; --line: #e2e6ec;
+  --accent: #2f7dd1; --best: #e3f4ea; --bestInk: #17653d; --up: #c0392b; --down: #1e8a4f; --cat: #eef1f5; }
+[data-theme="dark"] { --bg: #14171c; --card: #1c2027; --ink: #e6e9ee; --muted: #98a2b0; --line: #2c323b;
+  --accent: #5ea3ec; --best: #173a28; --bestInk: #8fe0b1; --up: #ff7b6e; --down: #5fd394; --cat: #232832; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; }
+html body { max-width: none !important; width: auto !important; padding: 0 !important; margin: 0 !important; }
+.sp-page { width: 100%; max-width: 1280px; margin: 0 auto; padding: 18px 20px 28px; }
+.sp-top { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+.sp-top h1 { font-size: 22px; margin: 0; font-weight: 650; }
+.sp-usd { font-size: 12px; color: var(--muted); border: 1px solid var(--line); border-radius: 10px; padding: 1px 8px; }
+.sp-tabs { margin-left: auto; display: flex; gap: 4px; background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 3px; }
+.sp-tabs button { border: 0; background: none; color: var(--ink); padding: 7px 14px; border-radius: 7px; cursor: pointer; font: inherit; }
+.sp-tabs button[aria-selected="true"] { background: var(--accent); color: #fff; }
+.sp-note { background: #fff6dc; color: #6b5200; border: 1px solid #f1dc9c; border-radius: 8px; padding: 8px 12px; margin: 0 0 12px; }
+[data-theme="dark"] .sp-note { background: #3a3218; color: #f1dc9c; border-color: #5c4e20; }
+.sp-status { color: var(--muted); }
+.sp-bar { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-bottom: 10px; }
+.sp-bar input[type=search], .sp-bar select { font: inherit; padding: 7px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--ink); min-width: 240px; width: 340px; max-width: 100%; margin: 0; }
+.sp-muted { color: var(--muted); font-size: 13px; }
+.sp-check { display: flex; align-items: center; gap: 6px; cursor: pointer; }
+.sp-scroll { overflow-x: auto; background: var(--card); border: 1px solid var(--line); border-radius: 10px; }
+.sp-table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+.sp-table th, .sp-table td { padding: 8px 12px; text-align: right; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.sp-table th { position: sticky; top: 0; background: var(--card); font-size: 12px; color: var(--muted); font-weight: 600; }
+.sp-table .l { text-align: left; }
+.sp-table td.l small { display: block; color: var(--muted); font-size: 11px; }
+.sp-table td.l b { font-weight: 550; }
+.sp-row { cursor: pointer; }
+.sp-row:hover td { background: color-mix(in srgb, var(--accent) 7%, transparent); }
+.sp-cat td { background: var(--cat); text-align: left; font-size: 12px; font-weight: 600; text-transform: capitalize; color: var(--muted); padding: 5px 12px; }
+td.sp-best { background: var(--best); color: var(--bestInk); font-weight: 650; }
+td.sp-none { color: var(--muted); }
+.sp-flag { display: inline-block; margin-left: 6px; font-size: 11px; font-weight: 600; }
+.sp-flag.up { color: var(--up); }
+.sp-flag.down { color: var(--down); }
+.sp-recent td:first-child { box-shadow: inset 3px 0 var(--accent); }
+.sp-now { margin: 0 0 10px; }
+.sp-card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px; }
+.sp-chart { width: 100%; height: auto; display: block; }
+.sp-chart .grid { stroke: var(--line); }
+.sp-chart .ax { fill: var(--muted); font-size: 12px; }
+.sp-keys { display: flex; gap: 18px; flex-wrap: wrap; margin-top: 8px; }
+.sp-key i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+.sp-foot { color: var(--muted); font-size: 12px; margin-top: 14px; }
+@media (max-width: 700px) {
+  .sp-page { padding: 12px; }
+  .sp-tabs { margin-left: 0; width: 100%; }
+  .sp-tabs button { flex: 1; padding: 8px 4px; }
+  .sp-bar input[type=search], .sp-bar select { min-width: 0; width: 100%; }
+}
+#gridTable tr > :first-child { position: sticky; left: 0; z-index: 1; background: var(--card); }
+#gridTable th:first-child { z-index: 2; }
+#gridTable .sp-cat > td:first-child { background: var(--cat); }

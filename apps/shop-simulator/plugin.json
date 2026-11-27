@@ -1,0 +1,21 @@
+{
+  "name": "Shop Simulator",
+  "icon": "🛍️",
+  "description": "Plays the Harbor & Pine sample shop on shop1: orders, warehouse, returns and suppliers.",
+  "entry": "index.html",
+  "version": 4,
+  "role": "service",
+  "runs": [
+    "computer"
+  ],
+  "wide": true,
+  "permissions": [],
+  "uses": [
+    {
+      "lib": "components",
+      "component": "shop_model",
+      "version": "0.1.0"
+    }
+  ],
+  "skill": "A service app. Its code is remote/ (simulator.py loop, shopsim.py logic, backfill.py first-start history, warehouse.py shelf + reorder rule, nytime.py), deployed to shop1 ~/shop-simulator as service `simulator`. It saves nothing in kv. On the server it keeps data/state.json and writes streams (keep 400 days): catalog, orders, order_events, returns, supplier_prices, deliveries; fields in remote/README.md, each row also has `at` (simulated time). On a first start with an empty orders stream (and no `backfilled` in state.json) it writes the last 30 days with real past times (t = at), restocks then by the Stock Keeper's rule played locally; never twice. It reads ~/stock-keeper/streams/reorder_alerts to make deliveries. Settings (Studio form, config.json): orders_per_day, return_rate, repeat_share, speed, paused. The catalog comes only from the shop_model component. The page shows the service panel, today's numbers and the latest orders from the streams. The simulator keeps the warehouse shelf (state stock/opening): opening = about 35 days of expected sales per item, sent as catalog opening_stock; an order takes only what is on the shelf (fewer, a same-category substitute 60%, or the line left out; a bundle with a missing item loses the bundle price; nothing left = no order), so stock never goes below zero; returns and deliveries go back on. Reorder rule (same as the Stock Keeper's): reorder when on hand + on order < daily x (lead + 7), qty = daily x (lead + 21) - (on hand + on order)."
+}

@@ -1,0 +1,27 @@
+{
+  "steps": [
+    {
+      "do": "wait",
+      "value": "6"
+    },
+    {
+      "do": "click",
+      "on": "October 2026"
+    },
+    {
+      "do": "expect",
+      "text": "By category"
+    },
+    {
+      "do": "expect",
+      "text": "Candles"
+    },
+    {
+      "do": "expect",
+      "text": "Stoneware Mug, Sand"
+    },
+    {
+      "do": "shot"
+    }
+  ]
+}

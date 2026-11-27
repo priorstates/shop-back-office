@@ -1,0 +1,49 @@
+{
+  "steps": [
+    {
+      "do": "click",
+      "on": "Run again"
+    },
+    {
+      "do": "wait",
+      "value": "3"
+    },
+    {
+      "do": "expect",
+      "text": "too low for 24 of 30 items"
+    },
+    {
+      "do": "expect",
+      "text": "It is too high for none"
+    },
+    {
+      "do": "expect",
+      "text": "Busiest hour"
+    },
+    {
+      "do": "expect",
+      "text": "pairs sell together"
+    },
+    {
+      "do": "click",
+      "on": "Settings"
+    },
+    {
+      "do": "type",
+      "on": "Service level, %",
+      "value": "90"
+    },
+    {
+      "do": "click",
+      "on": "Save and run"
+    },
+    {
+      "do": "wait",
+      "value": "3"
+    },
+    {
+      "do": "expect",
+      "text": "so that 90% of reorders"
+    }
+  ]
+}

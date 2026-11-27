@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daily Sales Report</title>
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<header>
+  <h1>📈 <span data-t="title">Daily Sales Report</span></h1>
+  <p class="sub" data-t="sub">Every evening, the day's sales by email to the test inbox. Sample data only.</p>
+</header>
+<main>
+  <section class="cards">
+    <div class="card" id="nextCard">
+      <div class="label" data-t="next">Next report</div>
+      <div class="big" id="next">–</div>
+      <div class="muted" id="nextTo"></div>
+    </div>
+    <div class="card" id="testCard">
+      <div class="label" data-t="testTitle">Test report</div>
+      <button id="test" class="primary" data-t="testBtn">Send a test report now</button>
+      <div class="muted" id="testResult" data-t="testHelp">One report for today so far, marked TEST.</div>
+    </div>
+    <form class="card" id="settings">
+      <div class="label" data-t="settings">Settings</div>
+      <label><span data-t="sendAt">Send at</span> <input name="send_at" type="time" required></label>
+      <label><span data-t="email">Send to</span> <input name="owner_email" type="email" required></label>
+      <div class="row"><button type="submit" data-t="save">Save</button> <span class="muted" id="tzNote"></span></div>
+    </form>
+  </section>
+
+  <section class="panel">
+    <h2 data-t="last">Last reports</h2>
+    <p class="muted" id="empty" data-t="empty">No report sent yet.</p>
+    <div class="scroll">
+      <table id="reports" hidden>
+        <thead><tr>
+          <th data-t="cDate">Day</th><th data-t="cKind">Kind</th><th data-t="cWhen">Sent</th><th data-t="cTo">To</th>
+          <th class="num" data-t="cSales">Sales</th><th class="num" data-t="cOrders">Orders</th><th data-t="cStatus">Result</th>
+        </tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2 data-t="service">The service on shop1</h2>
+    <div id="services"></div>
+  </section>
+</main>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

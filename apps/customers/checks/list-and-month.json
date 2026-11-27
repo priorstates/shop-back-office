@@ -1,0 +1,44 @@
+{
+  "steps": [
+    {
+      "do": "expect",
+      "text": "customers"
+    },
+    {
+      "do": "click",
+      "on": "Repeat"
+    },
+    {
+      "do": "expect",
+      "text": "of"
+    },
+    {
+      "do": "click",
+      "on": "Orders"
+    },
+    {
+      "do": "expect",
+      "text": "Repeat"
+    },
+    {
+      "do": "click",
+      "on": "This month"
+    },
+    {
+      "do": "expect",
+      "text": "Repeat share"
+    },
+    {
+      "do": "expect",
+      "text": "Last six months"
+    },
+    {
+      "do": "click",
+      "on": "Customers"
+    },
+    {
+      "do": "expect",
+      "text": "Spent, net of returns"
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+/* Class names carry an sr- prefix so Studio Kit's own styles never reach them. */
+:root {
+  --bg: #f6f7f9; --card: #fff; --ink: #18202b; --muted: #667085; --line: #e3e7ed; --head: #f9fafb;
+  --accent: #2456c9; --on-accent: #fff; --heat: 36, 86, 201;
+  --low: #b42318; --low-bg: #fde8e6; --ok: #17803d; --ok-bg: #e7f6ec; --high: #8a4f00; --high-bg: #fdf1dc;
+  --bar: #9db4ea; --strong: #2456c9;
+}
+:root[data-theme="dark"] {
+  --bg: #12151a; --card: #1b2028; --ink: #e8ecf2; --muted: #98a2b3; --line: #2b323d; --head: #20262f;
+  --accent: #8fb0ff; --on-accent: #10203f; --heat: 143, 176, 255;
+  --low: #ff8a80; --low-bg: #3a1a18; --ok: #5fd08a; --ok-bg: #16301f; --high: #f0b354; --high-bg: #36290f;
+  --bar: #3a4f80; --strong: #8fb0ff;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; max-width: none; background: var(--bg); color: var(--ink);
+  font: 15px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; }
+.sr-page { max-width: 1240px; margin: 0 auto; padding: 20px 24px 28px; display: flex; flex-direction: column; gap: 16px; }
+
+.sr-top { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.sr-top h1 { margin: 0; font-size: 22px; font-weight: 650; color: var(--ink); }
+.sr-tag { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; padding: 3px 9px;
+  border-radius: 999px; background: var(--high-bg); color: var(--high); }
+.sr-tools { margin-left: auto; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.sr-ran { color: var(--muted); font-size: 13px; }
+.sr-btn { font: inherit; font-size: 14px; padding: 7px 14px; border-radius: 8px; border: 1px solid var(--line);
+  background: var(--card); color: var(--ink); cursor: pointer; list-style: none; }
+.sr-btn::-webkit-details-marker { display: none; }
+.sr-primary { background: var(--accent); color: var(--on-accent); border-color: var(--accent); font-weight: 600; }
+.sr-btn:disabled { opacity: .6; cursor: default; }
+.sr-set { position: relative; }
+.sr-form { position: absolute; right: 0; top: 44px; z-index: 5; width: 330px; padding: 14px; border-radius: 10px;
+  background: var(--card); border: 1px solid var(--line); box-shadow: 0 8px 24px rgba(0,0,0,.15); display: grid; gap: 10px; }
+.sr-form label { display: grid; gap: 3px; font-size: 13px; color: var(--muted); margin-bottom: 8px; }
+.sr-form input { font: inherit; padding: 6px 8px; border-radius: 6px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); }
+
+.sr-source { margin: 0; color: var(--muted); font-size: 14px; }
+.sr-is-sample { color: var(--high); background: var(--high-bg); padding: 8px 12px; border-radius: 8px; }
+.sr-err { margin: 0; color: var(--low); background: var(--low-bg); padding: 8px 12px; border-radius: 8px; }
+
+.sr-study { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; }
+.sr-study h2 { margin: 0 0 8px; font-size: 18px; font-weight: 650; color: var(--ink); }
+.sr-study h3 { margin: 18px 0 6px; font-size: 14px; color: var(--muted); font-weight: 600; }
+.sr-finding { max-width: 900px; margin-bottom: 14px; }
+.sr-finding p { margin: 0 0 4px; }
+.sr-finding p:last-child { color: var(--muted); font-size: 14px; }
+.sr-help { color: var(--muted); font-size: 13px; margin: 8px 0 0; max-width: 900px; }
+.sr-empty { color: var(--muted); }
+
+.sr-scroll { overflow-x: auto; }
+.sr-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.sr-table th { text-align: left; font-weight: 600; color: var(--muted); font-size: 12.5px; padding: 6px 8px;
+  border-bottom: 1px solid var(--line); background: var(--head); white-space: nowrap; }
+.sr-table td { padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+.sr-table small { color: var(--muted); }
+.sr-n { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.sr-small { width: auto; min-width: 520px; }
+.sr-pair { min-width: 220px; }
+.sr-plus { color: var(--muted); }
+.sr-barcell { width: 34%; min-width: 200px; white-space: nowrap; }
+.sr-track { position: relative; display: inline-block; vertical-align: middle; width: calc(100% - 92px); height: 14px; }
+.sr-bar { display: block; height: 100%; border-radius: 3px; background: var(--bar); }
+.sr-strong { background: var(--strong); }
+.sr-one { position: absolute; top: -4px; bottom: -4px; width: 0; border-left: 1px dashed var(--muted); }
+.sr-barcell b { margin-left: 8px; font-weight: 600; font-size: 13px; font-variant-numeric: tabular-nums; }
+.sr-need { position: absolute; top: -3px; bottom: -3px; width: 3px; margin-left: -1px; background: var(--ink); border-radius: 2px; }
+.sr-chip { font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
+.sr-v-low .sr-chip { color: var(--low); background: var(--low-bg); }
+.sr-v-ok .sr-chip { color: var(--ok); background: var(--ok-bg); }
+.sr-v-high .sr-chip { color: var(--high); background: var(--high-bg); }
+.sr-v-none .sr-chip, .sr-v-nosupplier .sr-chip { color: var(--muted); background: var(--head); }
+.sr-v-low .sr-lv .sr-bar { background: var(--low); opacity: .75; }
+.sr-v-ok .sr-lv .sr-bar { background: var(--ok); opacity: .75; }
+.sr-v-high .sr-lv .sr-bar { background: var(--high); opacity: .75; }
+.sr-lowc { color: var(--low); font-weight: 600; }
+
+.sr-heat { display: grid; grid-template-columns: 48px repeat(24, minmax(14px, 1fr)) 70px; gap: 2px; font-size: 11.5px; overflow-x: auto; }
+.sr-hx { color: var(--muted); white-space: nowrap; }
+.sr-hx:last-of-type { text-align: right; }
+.sr-hy { color: var(--muted); align-self: center; }
+.sr-hsum { color: var(--muted); align-self: center; text-align: right; font-variant-numeric: tabular-nums; }
+.sr-cell { height: 26px; border-radius: 3px; background: rgba(var(--heat), calc(.06 + var(--a) * .94)); }
+
+.sr-foot { color: var(--muted); font-size: 13px; text-align: center; margin: 0; }
+
+@media (max-width: 720px) {
+  .sr-page { padding: 14px 12px; }
+  .sr-tools { margin-left: 0; width: 100%; }
+  .sr-form { left: 0; right: auto; width: min(330px, 90vw); }
+  .sr-heat { grid-template-columns: 36px repeat(24, 12px) 56px; }
+}

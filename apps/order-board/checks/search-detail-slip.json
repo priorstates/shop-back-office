@@ -1,0 +1,43 @@
+{
+  "steps": [
+    {
+      "do": "type",
+      "on": "Search order, name or SKU",
+      "value": "Priya"
+    },
+    {
+      "do": "expect",
+      "text": "1 orders"
+    },
+    {
+      "do": "click",
+      "on": "HP-10436"
+    },
+    {
+      "do": "expect",
+      "text": "Subtotal"
+    },
+    {
+      "do": "expect",
+      "text": "Status"
+    },
+    {
+      "do": "shot"
+    },
+    {
+      "do": "click",
+      "on": "Packing slip"
+    },
+    {
+      "do": "expect",
+      "text": "Ship to"
+    },
+    {
+      "do": "expect_not",
+      "text": "$"
+    },
+    {
+      "do": "shot"
+    }
+  ]
+}

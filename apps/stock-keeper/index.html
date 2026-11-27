@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stock Keeper</title>
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<header>
+  <div>
+    <h1 data-t="title">Stock Keeper</h1>
+    <p class="sub" data-t="sub"></p>
+  </div>
+  <span id="updated" class="muted"></span>
+</header>
+
+<main>
+  <section class="cards">
+    <div class="card"><span class="k" data-t="items"></span><b id="nItems">–</b></div>
+    <div class="card" id="belowCard"><span class="k" data-t="below"></span><b id="nBelow">–</b></div>
+    <div class="card"><span class="k" data-t="open"></span><b id="nAlerts">–</b></div>
+    <div class="card svc"><span class="k" data-t="service"></span><div id="panel"></div></div>
+  </section>
+  <p id="rule" class="muted rule"></p>
+
+  <div class="cols">
+    <section class="box" id="stockBox">
+      <div class="bar">
+        <h2 data-t="stock"></h2>
+        <div class="tools">
+          <input id="q" type="search" data-tp="search">
+          <div class="seg" role="group">
+            <button id="fAll" class="on" data-t="all"></button>
+            <button id="fBelow" data-t="onlyBelow"></button>
+          </div>
+        </div>
+      </div>
+      <div class="scroll">
+        <table id="stock">
+          <thead><tr>
+            <th data-t="sku"></th><th data-t="item"></th><th data-t="cat"></th>
+            <th class="n" data-t="onHand"></th><th class="n" data-t="level"></th><th class="n" data-t="sold"></th>
+            <th data-t="status"></th>
+          </tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p id="noStock" class="empty" data-t="noStock" hidden></p>
+    </section>
+
+    <div class="side">
+      <section class="box">
+        <h2 data-t="alerts"></h2>
+        <ul id="alerts" class="list"></ul>
+        <p id="noAlerts" class="empty" data-t="noAlerts" hidden></p>
+      </section>
+      <section class="box">
+        <h2 data-t="ledger"></h2>
+        <div class="scroll short">
+          <table id="ledger">
+            <thead><tr><th data-t="when"></th><th data-t="sku"></th><th class="n" data-t="change"></th>
+              <th data-t="reason"></th><th data-t="ref"></th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <p id="noLedger" class="empty" data-t="noLedger" hidden></p>
+      </section>
+    </div>
+  </div>
+</main>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

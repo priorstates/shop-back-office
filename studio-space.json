@@ -1,0 +1,60 @@
+{
+  "canvas": {
+    "frames": [
+      {"color":"#5b8def","gid":"g0","h":159,"name":"Orders","w":308,"x":0,"y":0},
+      {"color":"#2bb673","gid":"g243aaed0","h":289,"name":"Stock","w":308,"x":760,"y":0},
+      {"color":"#f2a33a","gid":"gf0fb5bcb","h":159,"name":"Customers","w":308,"x":380,"y":0},
+      {"color":"#e5534b","gid":"gc8a3f1be","h":159,"name":"Money and reports","w":548,"x":0,"y":230},
+      {"color":"#9a6dd7","gid":"gab6ae19e","h":159,"name":"Research","w":158,"x":572,"y":230}
+    ],
+    "holders": [],
+    "lay": 2,
+    "links": [
+      {"from":"shop-simulator","id":"081c9ab0","label":"orders","to":"order-board"},
+      {"from":"shop-simulator","id":"27e4ecf5","label":"orders, returns, deliveries","to":"stock-keeper"},
+      {"from":"stock-keeper","id":"39ef9a00","label":"reorder alerts","to":"reorder-list"},
+      {"from":"supplier-prices","id":"9e275c45","label":"cheapest price","to":"reorder-list"},
+      {"from":"stock-keeper","id":"2a9208af","label":"reorders → supplier deliveries","to":"shop-simulator"},
+      {"from":"shop-simulator","id":"c87d1659","label":"orders","to":"customers"},
+      {"from":"order-board","id":"7cceba89","label":"shipped → email","to":"customer-messages"},
+      {"from":"shop-simulator","id":"f5496c5d","label":"sales, returns","to":"g:gc8a3f1be"},
+      {"from":"supplier-prices","id":"563b7e12","label":"cost → margin","to":"g:gc8a3f1be"},
+      {"from":"shop-today","id":"d99af26b","label":"evening email","to":"daily-sales-report"},
+      {"from":"daily-sales-report","id":"f0269cdf","label":"month close","to":"month-end-pack"},
+      {"from":"g:g0","id":"fd7e7acf","label":"recorded orders","to":"shop-research"},
+      {"from":"shop-research","id":"b7811b64","label":"check reorder level","to":"stock-keeper"}
+    ],
+    "notes": [
+      {"gid":"","id":"1cb503c4","text":"Sample data only: no real money, customers or shipments. All mail → test inbox localhost:1025.","w":300,"x":0,"y":410},
+      {"gid":"","id":"b08d0c67","text":"Reorder level = 7 days of sales","w":308,"x":760,"y":320},
+      {"gid":"","id":"572d0cb1","text":"Margin = sales − supplier cost, in USD","w":300,"x":320,"y":410}
+    ],
+    "pos": {
+      "c:components/shop_margin": {"x":210,"y":520},
+      "c:components/shop_model": {"x":0,"y":520},
+      "c:components/test_mailer": {"x":420,"y":520},
+      "customer-messages": {"x":400,"y":44},
+      "customers": {"x":550,"y":44},
+      "daily-sales-report": {"x":215,"y":274},
+      "month-end-pack": {"x":410,"y":274},
+      "order-board": {"x":170,"y":44},
+      "reorder-list": {"x":930,"y":44},
+      "shop-research": {"x":592,"y":274},
+      "shop-simulator": {"x":20,"y":44},
+      "shop-today": {"x":20,"y":274},
+      "stock-keeper": {"x":780,"y":44},
+      "supplier-prices": {"x":930,"y":174}
+    }
+  },
+  "groups": [
+    {"id":"g0","ids":["shop-simulator","order-board"],"name":"Orders"},
+    {"id":"g243aaed0","ids":["supplier-prices","reorder-list","stock-keeper"],"name":"Stock"},
+    {"id":"gf0fb5bcb","ids":["customer-messages","customers"],"name":"Customers"},
+    {"id":"gc8a3f1be","ids":["daily-sales-report","shop-today","month-end-pack"],"name":"Money and reports"},
+    {"id":"gab6ae19e","ids":["shop-research"],"name":"Research"}
+  ],
+  "hidden": [],
+  "icon": "🛍️",
+  "name": "Harbor \u0026 Pine shop",
+  "removed": []
+}

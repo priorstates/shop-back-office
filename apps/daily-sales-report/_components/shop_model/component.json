@@ -1,0 +1,15 @@
+{
+  "name": "shop_model",
+  "version": "0.1.0",
+  "about": "Harbor \u0026 Pine shop data contract: stream names and record fields, the 30-product home-goods catalog (USD), order and return helpers, and a seeded sample-data generator. Sample data only.",
+  "offers": [
+    "STREAMS: {stream: [fields]} for every stream in the shop's design",
+    "CATALOG: list of {sku, name, category, price}; BY_SKU",
+    "lines(order) -\u003e [{sku, qty, unit_price}] cleaned",
+    "order_sales(order, include_shipping=True) -\u003e what the customer pays (total, or subtotal - discount)",
+    "returned_qty(ret) -\u003e {sku: qty}",
+    "ts(row) -\u003e unix seconds from a stream row's t (s or ms)",
+    "sample_day(day_start, seed, n=None) -\u003e (orders, returns) made-up rows for one day",
+    "sample_prices(t, seed) -\u003e supplier_prices rows"
+  ]
+}

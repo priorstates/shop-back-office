@@ -1,0 +1,14 @@
+{
+  "name": "shop_margin",
+  "version": "0.1.0",
+  "about": "Shop money rules from supplier prices: the cheapest supplier for an item (now or on a past date), margin per line and order, and the reorder level (7 days of sales) with a suggested quantity. Works on plain rows like the supplier_prices and stock streams.",
+  "offers": [
+    "latest_prices(prices, until=None) -\u003e {(supplier, sku): row}, the newest row per supplier and item (rows: supplier, sku, unit_cost, lead_days, t?)",
+    "cheapest(prices, sku, until=None) -\u003e the cheapest row for sku {supplier, sku, unit_cost, lead_days} or None; ties go to the shorter lead time, then the supplier name",
+    "cost_on(prices, sku, when) -\u003e the cheapest unit_cost on that date (unix seconds), or None",
+    "reorder_level(sold_7d, days=7) -\u003e whole units for that many days of sales",
+    "suggested_qty(on_hand, sold_7d, cover_days=14, pack=1) -\u003e units to order so stock covers cover_days of sales, rounded up to the pack size, never below 0",
+    "line_margin(qty, unit_price, unit_cost) -\u003e {revenue, cost, margin, pct}",
+    "order_margin(items, cost_of) -\u003e the same summed over items [{sku, qty, unit_price}], cost_of(sku) -\u003e unit cost"
+  ]
+}

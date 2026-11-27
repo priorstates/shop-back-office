@@ -1,0 +1,52 @@
+{
+  "steps": [
+    {
+      "do": "type",
+      "on": "Order qty Pine speckled mug",
+      "value": "30"
+    },
+    {
+      "do": "wait",
+      "value": "1.5"
+    },
+    {
+      "do": "expect",
+      "text": "$159.30"
+    },
+    {
+      "do": "click",
+      "on": "Purchase orders"
+    },
+    {
+      "do": "expect",
+      "text": "Coastal Ceramics"
+    },
+    {
+      "do": "expect",
+      "text": "$159.30"
+    },
+    {
+      "do": "click",
+      "on": "Export CSV"
+    },
+    {
+      "do": "expect",
+      "text": "Exported purchase orders"
+    },
+    {
+      "do": "expect",
+      "text": "-001"
+    },
+    {
+      "do": "click",
+      "on": "To order"
+    },
+    {
+      "do": "expect",
+      "text": "On PO-"
+    },
+    {
+      "do": "shot"
+    }
+  ]
+}

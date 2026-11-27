@@ -1,0 +1,36 @@
+{
+  "steps": [
+    {
+      "do": "wait",
+      "value": "6"
+    },
+    {
+      "do": "expect",
+      "text": "All months"
+    },
+    {
+      "do": "click",
+      "on": "Export order lines CSV"
+    },
+    {
+      "do": "wait",
+      "value": "2"
+    },
+    {
+      "do": "click",
+      "on": "November 2026"
+    },
+    {
+      "do": "expect",
+      "text": "By product"
+    },
+    {
+      "do": "click",
+      "on": "All months"
+    },
+    {
+      "do": "expect",
+      "text": "Gross margin"
+    }
+  ]
+}

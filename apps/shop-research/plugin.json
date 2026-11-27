@@ -1,0 +1,29 @@
+{
+  "name": "Shop Research",
+  "icon": "🔬",
+  "description": "Studies the shop's recorded orders: what sells together, sales by hour and weekday, and whether 7 days of sales is the right reorder level. Sample data only.",
+  "entry": "index.html",
+  "version": 1,
+  "kit": 1,
+  "permissions": [
+    "python"
+  ],
+  "role": "viewer",
+  "runs": [
+    "computer"
+  ],
+  "wide": true,
+  "uses": [
+    {
+      "lib": "components",
+      "component": "shop_model",
+      "version": "0.1.0"
+    },
+    {
+      "lib": "components",
+      "component": "shop_margin",
+      "version": "0.1.0"
+    }
+  ],
+  "skill": "Viewer notebook of the Harbor & Pine shop (sample data only, USD, New York time). Read only: it never starts or stops services and sends nothing. The page reads shop-simulator streams orders, returns, supplier_prices and stock-keeper's stock (last settings.days days, at most 5,000 rows each) with forge.stream.read and sends them to main.py run(); when shop-simulator has no orders stream yet, run() uses research/sample.py: shop_model.sample_day orders and sample_prices (each supplier keeps its lead time), with stock replayed by the owner's rule (reorder at shop_margin.reorder_level(sold_7d), order suggested_qty to 14 days, delivered after the cheapest supplier's lead time + 0-2 days). Studies (research/): basket.py pairs with support, confidence both ways and lift = n*N/(nA*nB), pairs below minPairOrders left out, top 10 by lift, 'strong' = lift >= 1.5, named bundles from orders.bundle; hours.py 7x24 average sales (subtotal - discount) and orders per hour per weekday; reorder.py per item: mean and sd of daily units over the period, cheapest supplier (shop_margin.cheapest) and its lead L, needed = mean*L + z*sd*sqrt(L) with z from serviceLevel, rule = 7*mean, ratio = rule/needed, verdict low (< lowBelow) / ok / high (> highAbove), covers = chance lead-time demand stays within the rule, days of cover = latest stock reorder_level / mean, out-of-stock days = days whose last stock row has on_hand 0; it only reports, changing the rule is the owner's decision. main.py last() returns data/last_run.json (the latest run, any source). kv 'settings': {days, minPairOrders, serviceLevel, lowBelow, highAbove, sampleDays} over DEFAULTS in js/data.js. ?study=1|2|3 shows one study alone. Findings are templates in js/say.js, labels in js/words.js, five languages. Card line: kit.glance('Last run <date>')."
+}

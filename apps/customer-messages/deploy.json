@@ -1,0 +1,44 @@
+{
+  "studio_deploy": 1,
+  "deployments": [
+    {
+      "machine": "server",
+      "dir": "~/customer-messages",
+      "from": "remote",
+      "note": "Customer Messages mailer: reads ~/shop-simulator/streams/order_events, mails through localhost:1025 (test domains only), stream messages.",
+      "services": [
+        {
+          "name": "mailer",
+          "run": "python3 mailer.py"
+        }
+      ],
+      "settings": [
+        {
+          "key": "thank_you_after_days",
+          "label": "Thank-you after delivery (days)",
+          "type": "number",
+          "default": 2,
+          "help": "How long after delivery the thank-you with the discount code goes out.",
+          "min": 0,
+          "max": 60
+        },
+        {
+          "key": "discount_pct",
+          "label": "Discount in the thank-you (%)",
+          "type": "number",
+          "default": 10,
+          "help": "Used in the code (HP10-XXXX) and the message.",
+          "min": 0,
+          "max": 90
+        },
+        {
+          "key": "sending_on",
+          "label": "Sending on",
+          "type": "bool",
+          "default": true,
+          "help": "Off: messages are held and go out when it is turned on again."
+        }
+      ]
+    }
+  ]
+}

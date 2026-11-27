@@ -1,0 +1,29 @@
+{
+  "name": "Month-end Pack",
+  "icon": "🗂️",
+  "description": "Monthly sales, returns and gross margin for Harbor & Pine, with a page for the accountant and CSV exports.",
+  "entry": "index.html",
+  "version": 2,
+  "kit": 1,
+  "role": "viewer",
+  "wide": true,
+  "runs": [
+    "computer"
+  ],
+  "permissions": [
+    "python"
+  ],
+  "uses": [
+    {
+      "lib": "components",
+      "component": "shop_margin",
+      "version": "0.1.0"
+    },
+    {
+      "lib": "components",
+      "component": "shop_model",
+      "version": "0.1.0"
+    }
+  ],
+  "skill": "Viewer of the shop-simulator streams orders, returns, supplier_prices, deliveries and catalog (forge.stream.read('shop-simulator', ...)). main.py pack() rolls them up by month in New York time: sales = qty x unit_price, discounts spread over an order's lines, shipping apart, refunds and the reversed cost of goods in the month of the return (cost at the sale's price), net sales = sales - discounts - refunds (+ shipping when the setting shipInNet is on), cost of goods = shop_margin.cost_on at the time of sale, purchases = deliveries qty x unit_cost. With no orders in the streams, main.py sample() makes clearly marked example figures. kv: 'settings' {tz, shipInNet}; 'month' the last opened month; 'money' money-records/1 rows {kind: sale|refund, date, amount, cur: 'USD', party, category, ref} (sale = order total incl. shipping, ref order_id; refund = refund amount, ref order_id + '-R'), written only from real stream data."
+}

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Month-end Pack</title>
+<script>
+  (function () {
+    var a = document.documentElement.getAttribute('data-palmtop-theme');
+    var p = localStorage.getItem('desk:theme') || 'system';
+    var dark = a ? a === 'dark' : p === 'dark' || (p === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
+    document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+    new MutationObserver(function () {
+      var v = document.documentElement.getAttribute('data-palmtop-theme');
+      if (v) document.documentElement.dataset.theme = v;
+    }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-palmtop-theme'] });
+  })();
+</script>
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div id="screen">
+  <header class="top">
+    <div>
+      <h1 id="title">Month-end Pack</h1>
+      <div id="crumb" class="crumb"></div>
+    </div>
+    <div class="right">
+      <div id="actions" class="actions"></div>
+      <button id="refresh">Refresh</button>
+    </div>
+  </header>
+  <p id="note" class="note"></p>
+  <main id="view"></main>
+  <details class="settings">
+    <summary id="setLabel">Settings</summary>
+    <label><input type="checkbox" id="shipInNet"> <span id="shipLabel"></span></label>
+  </details>
+</div>
+<section id="printout"></section>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

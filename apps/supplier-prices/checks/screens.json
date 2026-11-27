@@ -1,0 +1,37 @@
+{
+  "steps": [
+    {
+      "do": "wait",
+      "value": "2"
+    },
+    {
+      "do": "click",
+      "on": "Changes"
+    },
+    {
+      "do": "expect",
+      "text": "price changes this week"
+    },
+    {
+      "do": "click",
+      "on": "Item history"
+    },
+    {
+      "do": "select",
+      "on": "Item Amber dusk pillar (CAN-05)Beeswax taper pair (CAN-06)Cedar \u0026 salt candle (C",
+      "value": "Cedar \u0026 salt candle (CAN-01)"
+    },
+    {
+      "do": "expect",
+      "text": "Cheapest: Harbor Wholesale $9.56"
+    },
+    {
+      "do": "click",
+      "on": "Changes"
+    },
+    {
+      "do": "shot"
+    }
+  ],
+  "dark": true
+}

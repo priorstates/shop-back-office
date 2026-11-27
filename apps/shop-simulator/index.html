@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shop Simulator</title>
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<header>
+  <h1>🛍️ <span data-t="title">Shop Simulator</span></h1>
+  <p class="sub" data-t="sub"></p>
+</header>
+<main>
+  <section class="cards" id="cards"></section>
+  <section>
+    <h2 data-t="service"></h2>
+    <div id="panel"></div>
+    <p class="hint" data-t="settingsHint"></p>
+  </section>
+  <section>
+    <h2 data-t="latest"></h2>
+    <div class="tablewrap"><table id="orders"><thead></thead><tbody></tbody></table></div>
+    <p class="hint" id="empty" hidden data-t="none"></p>
+  </section>
+  <section>
+    <h2 data-t="streams"></h2>
+    <ul id="streams" class="streams"></ul>
+  </section>
+</main>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
